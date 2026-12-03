@@ -1,0 +1,8 @@
+package com.Ecommerce.Application.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.Ecommerce.Application.entity.Order;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+
+}

@@ -1,0 +1,44 @@
+package com.Ecommerce.Application.controller;
+
+import java.util.List;
+import org.springframework.web.bind.annotation.*;
+
+import com.Ecommerce.Application.entity.Product;
+import com.Ecommerce.Application.server.ProductService;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+	private final ProductService service;
+
+	public ProductController(ProductService service) {
+		this.service = service;
+	}
+
+	@PostMapping
+	public Product saveProduct(@RequestBody Product product) {
+		return service.saveProduct(product);
+	}
+
+	@GetMapping
+	public List<Product> getAllProducts() {
+		return service.getAllProducts();
+	}
+
+	@GetMapping("/{id}")
+	public Product getProductById(@PathVariable Long id) {
+		return service.getProductById(id);
+	}
+
+	@PutMapping("/{id}")
+	public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
+		return service.updateProduct(id, product);
+	}
+
+	@DeleteMapping("/{id}")
+	public String deleteProduct(@PathVariable Long id) {
+		service.deleteProduct(id);
+		return "Product deleted successfully";
+	}
+}
